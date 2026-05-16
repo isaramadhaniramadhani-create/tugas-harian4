@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bakery Premium</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f3e9dc;
+  color: #3e2c23;
+}
+
+/* NAVBAR */
+header {
+  position: sticky;
+  top: 0;
+  background: #fffaf5;
+  padding: 15px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+}
+
+nav a {
+  margin: 0 12px;
+  text-decoration: none;
+  color: #4b362b;
+  cursor: pointer;
+}
+
+.btn {
+  background: #4b2e2b;
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #3a231f;
+  transform: scale(1.05);
+}
+
+/* HERO */
+.hero {
+  height: 520px;
+  background: url('https://images.unsplash.com/photo-1509440159596-0249088772ff') center/cover;
+  display: flex;
+  align-items: center;
+  padding: 0 8%;
+}
+
+.hero-text {
+  background: rgba(255,250,245,0.9);
+  padding: 40px;
+  border-radius: 10px;
+  max-width: 420px;
+}
+
+.hero-text h2 {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+/* SECTION */
+section {
+  padding: 70px 8%;
+}
+
+h2 {
+  margin-bottom: 25px;
+}
+
+/* MENU GRID BESAR */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.menu-item {
+  background: #fffaf5;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.menu-item:hover {
+  transform: translateY(-8px);
+}
+
+.menu-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.menu-item h3 {
+  padding: 15px;
+}
+
+/* GALLERY */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* ABOUT */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.about img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #4b2e2b;
+  color: white;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px){
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+</head>
+<body>
+
+<header>
+  <h2>BAKERY</h2>
+  <nav>
+    <a onclick="scrollToSection('home')">Home</a>
+    <a onclick="scrollToSection('menu')">Menu</a>
+    <a onclick="scrollToSection('gallery')">Gallery</a>
+    <a onclick="scrollToSection('about')">About</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-text">
+    <h2>Cozy Crumb,<br>Hanya untu anda!</h2>
+    <p>Roti, pastry, dan cake fresh setiap hari 🤎</p>
+    <button class="btn" onclick="order()">Order Now</button>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <h2>Our Best Menu</h2>
+
+  <div class="menu-grid">
+    <div class="menu-item" onclick="klikMenu('Bread')">
+      <img src="Fresh Bread.jpg">
+      <h3>Fresh Bread</h3>
+    </div>
+
+    <div class="menu-item" onclick="klikMenu('Croissant')">
+      <img src="Croissants and strawberries featuring bake, bakery, and berry.jpg">
+      <h3>Croissant</h3>
+    </div>
+
+    <div class="menu-item" onclick="klikMenu('Cake')">
+      <img src="Moist Chocolate Fudge Cake - Cooking With Blog.jpg">
+      <h3>Chocolate Cake</h3>
+    </div>
+
+    <div class="menu-item" onclick="klikMenu('Donut')">
+      <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b">
+      <h3>Donut</h3>
+    </div>
+
+    <div class="menu-item" onclick="klikMenu('Cupcake')">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587">
+      <h3>Cupcake</h3>
+    </div>
+
+    <div class="menu-item" onclick="klikMenu('Pastry')">
+      <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff">
+      <h3>Sweet Pastry</h3>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h2>Our Bakery Gallery</h2>
+
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff">
+    <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec">
+    <img src="https://images.unsplash.com/photo-1587241321921-91a834d6d191">
+    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b">
+    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587">
+    <img src="https://images.unsplash.com/photo-1517686469429-8bdb88b9f907">
+    <img src="https://images.unsplash.com/photo-1505253758473-96b7015fcd40">
+    <img src="Spaghetti Carbonara - Original-Rezept.jpg">
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div>
+    <h2>About Our Bakery</h2>
+    <p>Kami menyajikan roti dan kue terbaik dengan bahan premium dan dibuat setiap hari agar selalu fresh dan lezat.</p>
+    <button class="btn" onclick="contact()">Contact Us</button>
+  </div>
+
+  <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d">
+</section>
+
+<footer>
+  <p>Toko Bakery Kesayanagn Kita Semua</p>
+</footer>
+
+<script>
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView();
+}
+
+function order(){
+  alert("Pesanan kamu sudah diterima 😊");
+}
+
+function klikMenu(nama){
+  alert("Kamu memilih: " + nama);
+}
+
+function contact(){
+  alert("Hubungi kami via WhatsApp ya!");
+}
+</script>
+
+</body>
+</html>
